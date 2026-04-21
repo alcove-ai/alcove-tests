@@ -1,0 +1,9 @@
+name: Dev Container Test
+description: Agent with a dev container sidecar
+prompt: |
+  Test with dev container.
+repos:
+  - url: https://github.com/bmbouter/alcove-tests.git
+timeout: 300
+dev_container:
+  image: docker.io/library/python:3.11-slim

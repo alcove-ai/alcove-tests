@@ -1,0 +1,12 @@
+name: testing-readonly
+display_name: Testing Read-Only
+description: Read-only access for test assertions
+tools:
+  github:
+    rules:
+      - repos: ["bmbouter/alcove-tests"]
+        operations:
+          - clone
+          - read_prs
+          - read_issues
+          - read_contents

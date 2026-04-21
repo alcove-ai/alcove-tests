@@ -1,0 +1,14 @@
+name: testing-writer
+display_name: Testing Writer
+description: Write access for test assertions
+tools:
+  github:
+    rules:
+      - repos: ["bmbouter/alcove-tests"]
+        operations:
+          - clone
+          - read_prs
+          - read_contents
+          - push_branch
+          - create_pr_draft
+          - create_comment

@@ -1,0 +1,10 @@
+name: Test Scheduled Agent
+description: Agent with cron schedule
+prompt: |
+  Scheduled test.
+repos:
+  - url: https://github.com/bmbouter/alcove-tests.git
+timeout: 300
+schedule:
+  cron: "0 6 * * 1"
+  enabled: false

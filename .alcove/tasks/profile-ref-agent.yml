@@ -1,0 +1,9 @@
+name: Test Profile Reference Agent
+description: Agent referencing a security profile
+prompt: |
+  Profile test.
+repos:
+  - url: https://github.com/bmbouter/alcove-tests.git
+profiles:
+  - testing-readonly
+timeout: 300

@@ -1,0 +1,9 @@
+name: Missing Profile Task
+description: References a non-existent profile (expected sync_error)
+prompt: |
+  This should have sync_error.
+repos:
+  - url: https://github.com/bmbouter/alcove-tests.git
+profiles:
+  - nonexistent-profile-xyz
+timeout: 300

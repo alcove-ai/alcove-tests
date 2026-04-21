@@ -1,0 +1,14 @@
+name: Test Bridge Steps Workflow
+workflow:
+  - id: implement
+    type: agent
+    agent: Test Simple Agent
+    outputs: [summary]
+  - id: create-pr
+    type: bridge
+    action: create-pr
+    depends: "implement.Succeeded"
+  - id: merge
+    type: bridge
+    action: merge-pr
+    depends: "create-pr.Succeeded"

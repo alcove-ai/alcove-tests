@@ -1,0 +1,12 @@
+name: Test Multi-Repo Agent
+description: Agent that clones multiple repos
+prompt: |
+  Multi-repo test agent.
+repos:
+  - name: primary
+    url: https://github.com/bmbouter/alcove-tests.git
+    ref: main
+  - name: secondary
+    url: https://github.com/bmbouter/alcove.git
+    ref: main
+timeout: 1800

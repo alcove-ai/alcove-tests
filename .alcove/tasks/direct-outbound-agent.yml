@@ -1,0 +1,8 @@
+name: Test Direct Outbound Agent
+description: Agent with direct outbound enabled
+prompt: |
+  Direct outbound test.
+repos:
+  - url: https://github.com/bmbouter/alcove-tests.git
+timeout: 300
+direct_outbound: true

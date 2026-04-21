@@ -1,0 +1,6 @@
+name: Test Simple Workflow
+workflow:
+  - id: step-one
+    type: agent
+    agent: Test Simple Agent
+    outputs: [result]
