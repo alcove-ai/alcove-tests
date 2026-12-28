@@ -1,7 +1,9 @@
 name: Missing Profile Task
 description: References a non-existent profile (expected sync_error)
 prompt: |
-  This should have sync_error.
+  This fixture deliberately references a security profile that does not exist anywhere, so
+  tests can assert that the syncer records a sync error containing 'unknown security profile'
+  on exactly this definition and no other. Output: {"result": "ok"}
 repos:
   - url: https://github.com/bmbouter/alcove-tests.git
 profiles:

@@ -1,0 +1,74 @@
+name: Test Pipeline Features Workflow
+workflow:
+  - id: claim-issue
+    type: bridge
+    action: update-issue
+    inputs:
+      repo: alcove-ai/alcove-tests
+      issue: "1"
+      add_assignees: ["alcove-bot"]
+      remove_labels: ["fixture-label"]
+
+  - id: implement
+    type: agent
+    agent: Test Simple Agent
+    depends: "claim-issue.Succeeded"
+    max_iterations: 3
+    outputs: [summary]
+
+  - id: create-mr
+    type: bridge
+    action: create-merge-request
+    depends: "implement.Succeeded"
+    inputs:
+      repo: alcove-ai/alcove-tests
+      branch: "fixture-branch"
+      title: "Fixture merge request"
+      base: main
+
+  - id: await-ci
+    type: bridge
+    action: await-checks
+    depends: "create-mr.Succeeded || ci-fix.Succeeded"
+    max_iterations: 4
+    inputs:
+      repo: alcove-ai/alcove-tests
+      pr: "{{steps.create-mr.outputs.pr_number}}"
+
+  - id: ci-fix
+    type: agent
+    agent: Test Simple Agent
+    depends: "await-ci.Failed"
+    max_iterations: 3
+    outputs: [summary]
+
+  - id: review
+    type: agent
+    agent: Test Simple Agent
+    depends: "await-ci.Succeeded || revision.Succeeded"
+    max_iterations: 3
+    outputs: [approved, comments]
+
+  - id: revision
+    type: agent
+    agent: Test Simple Agent
+    depends: "review.Failed"
+    max_iterations: 3
+    outputs: [summary]
+
+  - id: comment-pr
+    type: bridge
+    action: comment
+    depends: "review.Succeeded"
+    inputs:
+      repo: alcove-ai/alcove-tests
+      pr: "{{steps.create-mr.outputs.pr_number}}"
+      body: "Fixture review comment"
+
+  - id: merge-pr
+    type: bridge
+    action: merge
+    depends: "review.Succeeded && comment-pr.Succeeded"
+    inputs:
+      repo: alcove-ai/alcove-tests
+      pr: "{{steps.create-mr.outputs.pr_number}}"

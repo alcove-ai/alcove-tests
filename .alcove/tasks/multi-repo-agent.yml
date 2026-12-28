@@ -1,7 +1,9 @@
 name: Test Multi-Repo Agent
 description: Agent that clones multiple repos
 prompt: |
-  Multi-repo test agent.
+  This fixture lists two repos, so tests can assert that the multi-repo form of the repos
+  field parses and that both entries survive sync and are returned by the agent-definitions
+  API in order. Output: {"result": "ok"}
 repos:
   - name: primary
     url: https://github.com/bmbouter/alcove-tests.git
