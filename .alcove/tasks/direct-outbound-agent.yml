@@ -1,7 +1,9 @@
 name: Test Direct Outbound Agent
 description: Agent with direct outbound enabled
 prompt: |
-  Direct outbound test.
+  This fixture sets direct_outbound, so tests can assert that the flag parses, stores and
+  round-trips on the definition without requiring a live dispatch to prove anything about the
+  network path. Output: {"result": "ok"}
 repos:
   - url: https://github.com/bmbouter/alcove-tests.git
 timeout: 300

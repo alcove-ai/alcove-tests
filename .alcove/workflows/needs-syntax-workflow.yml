@@ -1,0 +1,12 @@
+name: Test Needs Syntax Workflow
+workflow:
+  - id: first
+    type: agent
+    agent: Test Simple Agent
+    outputs: [result]
+
+  - id: second
+    type: agent
+    agent: Test Simple Agent
+    needs: [first]
+    outputs: [result]

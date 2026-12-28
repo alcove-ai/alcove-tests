@@ -1,7 +1,9 @@
 name: Test Profile Reference Agent
 description: Agent referencing a security profile
 prompt: |
-  Profile test.
+  This fixture references a YAML security profile by name (testing-readonly), so tests can
+  assert that profile references resolve against profiles synced from the same repo instead of
+  producing a sync error. Output: {"result": "ok"}
 repos:
   - url: https://github.com/bmbouter/alcove-tests.git
 profiles:

@@ -1,7 +1,9 @@
 name: Test Simple Agent
 description: Minimal valid agent for baseline assertions
 prompt: |
-  You are a test agent. Output: {"result": "ok"}
+  This fixture is the minimal baseline agent: it exists so sync and listing tests can assert
+  that a well-formed agent definition parses, stores and reappears through the API without any
+  optional feature being exercised. Output: {"result": "ok"}
 repos:
   - url: https://github.com/bmbouter/alcove-tests.git
 timeout: 300
